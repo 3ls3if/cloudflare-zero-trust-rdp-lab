@@ -1,0 +1,8 @@
+flowchart TB
+  U[Remote user / Internet] --> CF[Cloudflare network]
+  CF --> A[Cloudflare Access<br/>Identity • MFA • Policies]
+  A --> T[Cloudflare Tunnel]
+  T --> W[Windows Server<br/>cloudflared connector]
+  W --> I[IIS website<br/>HTTP 80 / HTTPS 443]
+  W --> R[RDP listener<br/>TCP 3389]
+  W --> S[Database service<br/>Configured SQL port]

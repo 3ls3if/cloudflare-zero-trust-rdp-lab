@@ -1,0 +1,20 @@
+flowchart TB
+  subgraph Mac["macOS administrator workstation"]
+    APP[Microsoft Windows App]
+    LOCAL[Local proxy<br/>localhost:13389]
+    CLI[cloudflared access rdp]
+    APP --> LOCAL
+    CLI --> LOCAL
+  end
+  subgraph Edge["Cloudflare"]
+    ACCESS[Access authentication<br/>and policy evaluation]
+    TUNNEL[Cloudflare Tunnel]
+    ACCESS --> TUNNEL
+  end
+  subgraph Server["Windows Server"]
+    CONNECTOR[cloudflared connector]
+    RDP[RDP listener<br/>localhost:3389]
+    CONNECTOR --> RDP
+  end
+  LOCAL <--> ACCESS
+  TUNNEL <--> CONNECTOR

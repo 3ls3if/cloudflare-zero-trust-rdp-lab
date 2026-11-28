@@ -1,0 +1,19 @@
+flowchart LR
+  subgraph Untrusted["Untrusted network"]
+    CLIENT[Administrator device]
+    INTERNET[Public Internet]
+  end
+  subgraph Edge["Cloudflare identity and edge controls"]
+    IDP[Identity provider]
+    POLICY[Cloudflare Access<br/>MFA + policy]
+    TUNNEL[Cloudflare Tunnel]
+  end
+  subgraph Origin["Origin trust boundary"]
+    CONNECTOR[cloudflared connector]
+    HOST[Windows Server]
+    RDP[RDP service :3389]
+    CONNECTOR --> HOST --> RDP
+  end
+  CLIENT --> INTERNET --> POLICY
+  IDP --> POLICY
+  POLICY --> TUNNEL --> CONNECTOR
